@@ -1,0 +1,25 @@
+# Confidential: never commit
+*.pdf
+Handover.md
+
+# Build / deps
+node_modules/
+dist/
+coverage/
+*.local
+.vercel/
+
+# Env
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs
+npm-debug.log*
+*.log
