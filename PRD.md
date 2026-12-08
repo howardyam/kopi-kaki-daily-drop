@@ -103,11 +103,11 @@ Backend, login, leaderboard, sharing, translations, writing Set 4 questions.
 - [x] AI_LOG.md updated → Commit 5 (+ fix commit if needed)
 
 ### Stage 6: Docs
-- [ ] README.md: how to run, test and build
-- [ ] AI_LOG.md trimmed to 1 page (tools, 3–5 prompts word for word, 3+ AI mistakes, things checked by hand, GEMINI.md)
-- [ ] PLAN.md (max 2 pages): work breakdown, timeline, AI agents, top 5 risks, assumptions, client message (<150 words)
-- [ ] 👤 Howard reviews all three
-- [ ] Commit 6
+- [x] README.md: how to run, test and build
+- [x] AI_LOG.md trimmed to 1 page (tools, 3–5 prompts word for word, 3+ AI mistakes, things checked by hand, GEMINI.md)
+- [x] PLAN.md (max 2 pages): work breakdown, timeline, AI agents, top 5 risks, assumptions, client message (<150 words)
+- [x] 👤 Howard reviews all three
+- [x] Commit 6
 
 ### Stage 7: Ready to deploy
 - [ ] Clean install works: `npm ci`
