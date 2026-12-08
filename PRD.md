@@ -73,14 +73,14 @@ Backend, login, leaderboard, sharing, translations, writing Set 4 questions.
 - [x] AI_LOG.md updated
 
 ### Stage 2: Skeleton
-- [ ] Vue + TS + Vitest scaffold, demo code removed
-- [ ] `campaign.json` added with the client fixes
-- [ ] `npm run build` and `npm run test` pass
-- [ ] 👤 Howard sees the blank app run locally
-- [ ] Commit 2
+- [x] Vue + TS + Vitest scaffold, demo code removed
+- [x] `campaign.json` added with the client fixes
+- [x] `npm run build` and `npm run test` pass
+- [x] 👤 Howard sees the blank app run locally
+- [x] Commit 2
 
 ### Stage 3: Loop A, Logic (time, sets, points, streak, tiers, config check)
-- [ ] Plan: Howard agrees the test cases first (expected numbers)
+- [x] Plan: Howard agrees the test cases first (expected numbers)
 - [ ] Build the logic
 - [ ] Tests pass
 - [ ] TESTING.md checks T2–T3 run and logged

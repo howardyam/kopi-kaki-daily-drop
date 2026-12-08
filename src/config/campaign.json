@@ -1,0 +1,47 @@
+{
+  "campaign": "Kopi Kaki Daily Drop",
+  "timezone": "Asia/Kuala_Lumpur",
+  "startDate": "2026-12-01",
+  "endDate": "2026-12-30",
+  "secondsPerQuestion": 20,
+  "questionSets": [
+    {
+      "set": 1,
+      "questions": [
+        { "text": "Which country produces the most coffee?", "options": ["Vietnam", "Brazil", "Colombia"], "correctIndex": 1 },
+        { "text": "What is kopi-O?", "options": ["Black coffee with sugar", "Coffee with condensed milk", "Iced coffee"], "correctIndex": 0 },
+        { "text": "Where did the coffee plant originate?", "options": ["Ethiopia", "Yemen", "Indonesia"], "correctIndex": 0 }
+      ]
+    },
+    {
+      "set": 2,
+      "questions": [
+        { "text": "How is kopi peng served?", "options": ["Hot", "With ice", "Without sugar"], "correctIndex": 1 },
+        { "text": "Liberica coffee is mainly grown in which Malaysian state?", "options": ["Johor", "Penang", "Perlis"], "correctIndex": 0 },
+        { "text": "Espresso is made by forcing hot water through coffee at...", "options": ["Low pressure", "High pressure", "No pressure"], "correctIndex": 1 }
+      ]
+    },
+    {
+      "set": 3,
+      "questions": [
+        { "text": "Which bean usually has more caffeine?", "options": ["Arabica", "Robusta"], "correctIndex": 1 },
+        { "text": "Kopi-C is coffee with...", "options": ["Evaporated milk and sugar", "Condensed milk", "Nothing added"], "correctIndex": 0 },
+        { "text": "Where did the flat white originate?", "options": ["Italy", "Australia or New Zealand", "France"], "correctIndex": 1 }
+      ]
+    },
+    {
+      "set": 5,
+      "questions": [
+        { "text": "Coffee beans are the seeds of a...", "options": ["Cherry", "Nut", "Pod"], "correctIndex": 0 },
+        { "text": "What does kopi kosong mean?", "options": ["No sugar", "No milk", "Extra strong"], "correctIndex": 0 },
+        { "text": "Decaf coffee contains...", "options": ["No caffeine at all", "A small amount of caffeine", "More caffeine"], "correctIndex": 1 }
+      ]
+    }
+  ],
+  "tiers": [
+    { "name": "Kopi Kaki", "minPoints": 50, "reward": "Free kaya toast" },
+    { "name": "Gold", "minPoints": 400, "reward": "Free kopi for a week" },
+    { "name": "Silver", "minPoints": 200, "reward": "Free kopi" },
+    { "name": "Kopi Legend", "minPoints": 600, "reward": "Limited-edition mug" }
+  ]
+}

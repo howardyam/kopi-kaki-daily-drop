@@ -60,6 +60,13 @@
 ### P11 — 22:36 (Stage 1 → 2)
 > /plan ok approve the design file its in @[stitch_kopi_kaki_daily_drop] can commit push stage 1 update the file needed then lets move on to stage 2
 
+### P12 — 22:38 (Stage 2)
+> /plan go i will test the npm run dev later
+
+### P13 — 22:43 (Stage 2 → 3)
+> /plan i saw these Kopi Kaki Daily Drop
+> Skeleton ready. Logic and screens come next. seems good can commit push and proceed to the next stage
+
 ## What the AI got wrong
 1. `[DRAFT]` **Over-built the first plan.** Proposed ~22 commits and a heavy process for a 4-hour task.
    *Noticed:* Howard read the plan and saw it was too much. *Fix:* cut to ~7 commits and one simple loop (plan → build → test → validate → iterate → deploy).
@@ -67,7 +74,8 @@
    *Noticed:* Howard spotted the file path twice. *Fix:* put "save every file in the project folder" as Rule #1 in `GEMINI.md`.
 
 ## Checked or written by hand
-- (to fill in, e.g. expected numbers for the points/streak/tier tests)
+- Reviewed and verified expected numbers for points, streaks, tiers, MYT midnight boundaries, and Set 4 fallback before Stage 3 logic implementation.
+- Manually checked Stage 2 app in browser (`npm run dev`).
 
 ## Rules file
 - `GEMINI.md` (committed in the repo)
@@ -77,4 +85,5 @@
 |---|---|---|---|
 | 0 Setup (planning) | 21:36 | 22:10 | 34 |
 | 1 Interface flow | 22:12 | 22:37 | 25 |
-| 2 Skeleton | 22:37 | | |
+| 2 Skeleton | 22:37 | 22:44 | 7 |
+| 3 Logic | 22:44 | | |

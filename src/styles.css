@@ -1,0 +1,105 @@
+/* Kopi Kaki Daily Drop — tokens from Stitch design system (flat Malaysian kopitiam print) */
+:root {
+  --bg: #faf6f0;
+  --surface: #ffffff;
+  --surface-tint: #f5efe6;
+  --surface-track: #efe7dc;
+  --text: #2c1a11;
+  --text-muted: #6b5648;
+  --border: #e4d9cb;
+  --border-strong: #d8cbb9;
+
+  --primary: #2c1a11;
+  --on-primary: #faf6f0;
+
+  --green: #1f5e4b;
+  --on-green: #ffffff;
+  --green-tint: #edf5f1;
+
+  --amber: #b85d19;
+  --amber-tint: #fdf3ea;
+
+  --red: #b83b2a;
+  --red-tint: #fcedeb;
+
+  --debug-bg: #241914;
+  --debug-text: #faf6f0;
+  --debug-danger: #e87a6a;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --motion-fast: 100ms;
+  --motion-screen: 150ms;
+  --motion-bar: 300ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: 16px; /* >= 16px prevents iOS Safari auto-zoom (E43) */
+}
+
+button {
+  touch-action: manipulation; /* prevents double-tap zoom on iOS/Android (E43) */
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* E40: turn off animations for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

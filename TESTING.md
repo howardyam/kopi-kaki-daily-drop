@@ -63,4 +63,4 @@ Checks for later stages are drafts. We finalise them in that stage's plan step.
 ## Run log
 | Date / time | Stage | Checks run | Result | Bugs found → fix | Commit |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-08 22:43 | 2 Skeleton | T2.1–T2.4 | Pass | None | Stage 2 |
