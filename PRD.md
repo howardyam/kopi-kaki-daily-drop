@@ -110,14 +110,14 @@ Backend, login, leaderboard, sharing, translations, writing Set 4 questions.
 - [x] Commit 6
 
 ### Stage 7: Ready to deploy
-- [ ] Clean install works: `npm ci`
-- [ ] `npm run type-check`, `npm run test` and `npm run build` all pass
-- [ ] Lockfile committed; Node version set in `package.json` (`engines`)
-- [ ] File name case matches imports (Windows is lenient, Vercel's Linux is not)
-- [ ] `npm run preview` → `?debug=1` works on the built version
-- [ ] Pushed to the private GitHub repo
-- [ ] 👤 Howard deploys on Vercel and checks the live URL + `?debug=1`
-- [ ] Total time recorded → Commit 7
+- [x] Clean install works: `npm ci`
+- [x] `npm run type-check`, `npm run test` and `npm run build` all pass
+- [x] Lockfile committed; Node version set in `package.json` (`engines`)
+- [x] File name case matches imports (Windows is lenient, Vercel's Linux is not)
+- [x] `npm run preview` → `?debug=1` works on the built version
+- [x] Pushed to the private GitHub repo
+- [x] 👤 Howard deploys on Vercel (`https://kopi-kaki-daily-drop-tau.vercel.app/`) and checks the live URL + `?debug=1`
+- [x] Total time recorded → Commit 7
 
 ---
 

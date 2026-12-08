@@ -1,56 +1,94 @@
 # Kopi Kaki Daily Drop
 
-Mobile-first daily coffee trivia experience for Kopi Kaki (1–30 December 2026, Malaysia Time `Asia/Kuala_Lumpur`, UTC+8). Built with Vue 3, TypeScript, Vite, and Vitest. Progress is saved in `localStorage` (no backend).
+A mobile-first daily coffee trivia web app for Kopi Kaki (1–30 December 2026, Malaysia Time `Asia/Kuala\_Lumpur`, UTC+8). Progress is saved in the browser (`localStorage`), with no backend required.
 
-- **Live URL:** *(added on Vercel deploy in Stage 7)*
-- **Debug Mode:** append `?debug=1` to the URL to set any simulated Malaysia date/time (UTC+8) and reset progress (R13).
+\---
 
-## Quick start
+## Try it right now (no setup needed)
 
-Requires **Node.js >= 20**.
+* **Live site:** *https://kopi-kaki-daily-drop-tau.vercel.app*
+* **Test any date or reset progress:** https://kopi-kaki-daily-drop-tau.vercel.app?debug=1
+
+\---
+
+## Run the app on your computer (step by step)
+
+You only need **Node.js (version 20 or newer)** installed.
+
+### 1\. Check if Node.js is installed
+
+Open a terminal (**Windows:** PowerShell or Command Prompt · **Mac:** Terminal) and run:
+
+```bash
+node -v
+```
+
+If you see `v20...` or higher, you are ready. If not, install the LTS version from [nodejs.org](https://nodejs.org/).
+
+### 2\. Download the project and open its folder
+
+```bash
+git clone https://github.com/howardyam/kopi-kaki-daily-drop.git
+cd kopi-kaki-daily-drop
+```
+
+### 3\. Install the required packages (first time only)
 
 ```bash
 npm ci
+```
+
+Wait for it to finish (usually 10–30 seconds).
+
+### 4\. Start the app
+
+```bash
 npm run dev
 ```
 
-## Scripts
+You will see a local address printed in the terminal, usually:
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start local dev server (`http://localhost:5173`) |
-| `npm run test` | Run all Vitest unit tests (points, streak, tiers, MYT time, config, session, storage, R12 copy guard) |
-| `npm run type-check` | Run strict Vue + TypeScript check (`vue-tsc --noEmit`) |
-| `npm run build` | Type-check and build production bundle to `dist/` |
-| `npm run preview` | Preview the production `dist/` build locally |
+* Normal mode: `http://localhost:5173/`
+* Debug mode (test any date \& reset): `http://localhost:5173/?debug=1`
 
-## Project layout
+Open that link in your browser (or resize the browser window to phone width, e.g. `375px`).
+To stop the server later, press `Ctrl + C` in the terminal.
 
-Business logic is kept in pure TypeScript modules under `src/domain/` with no Vue, `Date.now()`, or `localStorage` dependencies — time (`nowMs`) and config are always passed in.
+\---
 
-```text
-src/
-  config/campaign.json      # Client campaign config (source of truth; never hardcoded in UI)
-  domain/
-    rules.ts                # Scoring & multiplier constants (R4, R7, R9)
-    time.ts                 # Malaysia Time (UTC+8) calendar day & boundary math (R1)
-    config.ts               # Config validator, tier sorting & bad-index guard (E29–E31)
-    campaign.ts             # Campaign phase, day number, Set 4 -> Set 1 fallback (R2–R4)
-    scoring.ts              # Daily points, perfect bonus & streak multiplier (R7, R9)
-    streak.ts               # Consecutive-day streak & display streak (R8)
-    tiers.ts                # Tier progress & never-lose reward merging (R10)
-    session.ts              # Timestamp-based 20s timer, reload/timeout & abandon logic (R5)
-  storage/progressStore.ts  # Resilient localStorage wrapper (corrupt recovery, private-mode fallback, two-tab guard)
-  composables/
-    useClock.ts             # Reactive clock + ?debug=1 simulated MYT offset (R13)
-    useGame.ts              # Connects domain logic + storage to reactive screen state
-  copy.ts                   # All customer-facing text (guarded by R12 test)
-  components/               # Mobile-first screens & accessible UI (R6)
+## Run the automated tests
+
+In the same project folder, run:
+
+```bash
+npm run test
 ```
 
-## Docs in this repo
+**What passing looks like:** you should see `Test Files 10 passed (10)` and `Tests 38 passed (38)` in green. These tests check Malaysia time midnight switches, Set 4 → Set 1 fallback, points \& streak multipliers, reward tiers (including never losing a tier), the 20-second timer, browser storage recovery, and the banned-word check (R12).
 
-- [AI_LOG.md](./AI_LOG.md) — Part B: AI tools, verbatim prompts, AI mistakes caught, manual checks
-- [PLAN.md](./PLAN.md) — Part C: Production delivery plan (10 Nov → 1 Dec launch) & Part A assumptions
-- [GEMINI.md](./GEMINI.md) — AI rules and workflow guidelines (Part B #5)
-- [PRD.md](./PRD.md) & [TESTING.md](./TESTING.md) — Requirements checklist, edge cases, and stacked manual test log
+### Other useful commands
+
+|Command|Plain-English meaning|
+|-|-|
+|`npm run type-check`|Checks all TypeScript \& Vue files for code errors (should finish with no errors)|
+|`npm run build`|Builds the final production files into the `dist/` folder (same step Vercel runs)|
+|`npm run preview`|Lets you open the built `dist/` version locally before deploying|
+
+\---
+
+## Where everything lives
+
+* `src/config/campaign.json` — All campaign dates, questions, and reward tiers (never hardcoded in screens).
+* `src/domain/` — Plain TypeScript files for all business rules (time, sets, points, streak, tiers, timer) plus their unit tests (`\*.test.ts`).
+* `src/storage/progressStore.ts` — Saves and loads progress safely from browser storage.
+* `src/composables/` — Connects the rules and clock (including `?debug=1`) to the screens.
+* `src/components/` — Mobile screens (Not started, Ready, Question, Results, Already played, Ended, Debug panel).
+* `src/copy.ts` — All customer-facing text in one place.
+
+## Project documents
+
+* [AI\_LOG.md](./AI_LOG.md) — Part B: AI tools, verbatim prompts, mistakes caught, manual checks, and time log
+* [PLAN.md](./PLAN.md) — Part C: Production delivery plan (10 Nov → 1 Dec launch) and Part A assumptions
+* [GEMINI.md](./GEMINI.md) — AI rules and workflow guidelines (Part B #5)
+* [PRD.md](./PRD.md) \& [TESTING.md](./TESTING.md) — Requirements checklist, edge cases, and stacked manual test log
+

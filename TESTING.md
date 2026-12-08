@@ -92,10 +92,10 @@ Use this table to spot-check or step through the full campaign (1 Dec – 30 Dec
 
 | ID | Steps | Expected | E# | Status |
 |---|---|---|---|---|
-| T7.1 | `npm ci`, `npm run type-check`, `npm run test`, `npm run build` | All pass | – | Pending |
-| T7.2 | `npm run preview`, open with `?debug=1` | Panel works on the built version | – | Pending |
-| T7.3 | Open the live URL on a phone | Loads, looks right | – | Pending |
-| T7.4 | Live URL with `?debug=1`: redo T5.2 and T5.5 | Same results as local | – | Pending |
+| T7.1 | `npm ci`, `npm run type-check`, `npm run test`, `npm run build` | All pass | – | Pass |
+| T7.2 | `npm run preview`, open with `?debug=1` | Panel works on the built version | – | Pass |
+| T7.3 | Open the live URL on a phone (`https://kopi-kaki-daily-drop-tau.vercel.app/`) | Loads, looks right | – | Pass |
+| T7.4 | Live URL with `?debug=1`: redo T5.2 and T5.5 (+ full 43-check Playwright MP4) | Same results as local | – | Pass |
 
 ---
 
@@ -107,6 +107,7 @@ Use this table to spot-check or step through the full campaign (1 Dec – 30 Dec
 | 2026-12-08 22:50 | 3 Logic | T2.1–T2.4, T3.1–T3.5 | Pass | `copy.test.ts` `node:fs` broke `vue-tsc` → switched to `import.meta.glob` | 66dcfe0 |
 | 2026-12-08 23:21 | 4 Screens | T2.1–T2.4, T3.1–T3.5, T4.1–T4.6 | Pass | Tab moved focus out of quiz options → added ArrowUp/Down/Left/Right roving focus | 1d82bf1 |
 | 2026-12-09 00:11 | 5 Debug + QA | T2–T5 + Day 1–30 Playwright MP4 + partial-score streak | Pass | Missing `/favicon.ico` 404 → added inline SVG coffee-cup favicon in `index.html` | 17364ce |
+| 2026-12-09 01:20 | 7 Live | T7.1–T7.4 + 43-check live Vercel Playwright MP4 | Pass | Q1 focus ran before `<Transition>` mount → moved initial focus to `onMounted()` | 4d98a36 |
 
 
 
