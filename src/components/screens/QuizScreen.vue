@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { COPY } from '../../copy'
 import { POINTS_PER_CORRECT } from '../../domain/rules'
 import type { ActiveSession, QuestionSet } from '../../domain/types'
@@ -126,6 +126,14 @@ function optionState(index: number): 'idle' | 'correct' | 'wrong' | 'muted' {
 let announced10 = false
 let announced5 = false
 
+onMounted(() => {
+  if (props.session.awaitingNext) {
+    nextBtnRef.value?.focus()
+  } else {
+    questionHeadingRef.value?.focus()
+  }
+})
+
 watch(
   () => props.session.questionIndex,
   async () => {
@@ -136,7 +144,6 @@ watch(
     await nextTick()
     questionHeadingRef.value?.focus()
   },
-  { immediate: true },
 )
 
 watch(secondsLeft, (sec) => {
