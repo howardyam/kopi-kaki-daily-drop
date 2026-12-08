@@ -67,15 +67,38 @@
 > /plan i saw these Kopi Kaki Daily Drop
 > Skeleton ready. Logic and screens come next. seems good can commit push and proceed to the next stage
 
+### P14 — 22:50 (Stage 3 → 4)
+> /plan ok the test i tried it passes 
+>  ✓ src/config/campaign.smoke.test.ts (1 test) 10ms
+>  ✓ src/storage/progressStore.test.ts (4 tests) 14ms
+>  ✓ src/domain/time.test.ts (4 tests) 12ms
+>  ✓ src/domain/scoring.test.ts (4 tests) 15ms
+>  ✓ src/domain/campaign.test.ts (5 tests) 14ms
+>  ✓ src/domain/tiers.test.ts (4 tests) 12ms
+>  ✓ src/domain/session.test.ts (6 tests) 18ms
+>  ✓ src/domain/streak.test.ts (5 tests) 9ms
+>  ✓ src/domain/config.test.ts (4 tests) 13ms
+>  ✓ src/copy.test.ts (1 test) 6ms
+>
+>  Test Files  10 passed (10)
+>       Tests  38 passed (38)
+>    Start at  22:49:35
+>    Duration  3.46s (transform 1.17s, setup 0ms, collect 3.48s, tests 124ms, environment 5ms, prepare 3.80s) so commit push make sure update necessary file then proceed with next stage
+
 ## What the AI got wrong
 1. `[DRAFT]` **Over-built the first plan.** Proposed ~22 commits and a heavy process for a 4-hour task.
    *Noticed:* Howard read the plan and saw it was too much. *Fix:* cut to ~7 commits and one simple loop (plan → build → test → validate → iterate → deploy).
 2. `[DRAFT]` **Saved plan/PRD drafts in `~/.gemini/.../brain/`** instead of the project folder, even after Howard asked not to.
    *Noticed:* Howard spotted the file path twice. *Fix:* put "save every file in the project folder" as Rule #1 in `GEMINI.md`.
+3. `[DRAFT]` **Forgot to push Stage 0 to GitHub** (earlier `GEMINI.md` said "don't push unless asked", which didn't match Howard's workflow).
+   *Noticed:* Howard flagged it before Stage 1 finished. *Fix:* updated `GEMINI.md` §6 to push right after every stage commit.
+4. `[DRAFT]` **Used `node:fs` in `copy.test.ts` without `@types/node`**, which passed Vitest but broke `vue-tsc` / `npm run build`.
+   *Noticed:* caught by running `npm run type-check` before handoff. *Fix:* switched `copy.test.ts` to Vite's built-in `import.meta.glob(..., { query: '?raw' })` with zero extra packages.
 
 ## Checked or written by hand
 - Reviewed and verified expected numbers for points, streaks, tiers, MYT midnight boundaries, and Set 4 fallback before Stage 3 logic implementation.
 - Manually checked Stage 2 app in browser (`npm run dev`).
+- Ran and verified full Stage 3 test suite (`npm run test`, 38 tests) locally.
 
 ## Rules file
 - `GEMINI.md` (committed in the repo)
@@ -86,4 +109,5 @@
 | 0 Setup (planning) | 21:36 | 22:10 | 34 |
 | 1 Interface flow | 22:12 | 22:37 | 25 |
 | 2 Skeleton | 22:37 | 22:44 | 7 |
-| 3 Logic | 22:44 | | |
+| 3 Logic | 22:44 | 22:50 | 6 |
+| 4 Screens | 22:50 | | |

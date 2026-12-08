@@ -63,4 +63,5 @@ Checks for later stages are drafts. We finalise them in that stage's plan step.
 ## Run log
 | Date / time | Stage | Checks run | Result | Bugs found → fix | Commit |
 |---|---|---|---|---|---|
-| 2026-12-08 22:43 | 2 Skeleton | T2.1–T2.4 | Pass | None | Stage 2 |
+| 2026-12-08 22:43 | 2 Skeleton | T2.1–T2.4 | Pass | None | 456b3cf |
+| 2026-12-08 22:50 | 3 Logic | T2.1–T2.4, T3.1–T3.5 | Pass | `copy.test.ts` `node:fs` broke `vue-tsc` → switched to `import.meta.glob` | Stage 3 |

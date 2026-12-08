@@ -81,14 +81,14 @@ Backend, login, leaderboard, sharing, translations, writing Set 4 questions.
 
 ### Stage 3: Loop A, Logic (time, sets, points, streak, tiers, config check)
 - [x] Plan: Howard agrees the test cases first (expected numbers)
-- [ ] Build the logic
-- [ ] Tests pass
-- [ ] TESTING.md checks T2–T3 run and logged
-- [ ] 👤 Howard reviews tests + results
-- [ ] AI_LOG.md updated → Commit 3
+- [x] Build the logic
+- [x] Tests pass
+- [x] TESTING.md checks T2–T3 run and logged
+- [x] 👤 Howard reviews tests + results
+- [x] AI_LOG.md updated → Commit 3
 
 ### Stage 4: Loop B, Screens
-- [ ] Plan: matches the Stage 1 wireframes
+- [x] Plan: matches the Stage 1 wireframes
 - [ ] Build all screens + timer
 - [ ] Tests still pass; build passes
 - [ ] TESTING.md checks T2–T4 run and logged (phone size, keyboard, screen reader)
