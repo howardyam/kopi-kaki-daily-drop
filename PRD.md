@@ -96,11 +96,11 @@ Backend, login, leaderboard, sharing, translations, writing Set 4 questions.
 - [x] AI_LOG.md updated → Commit 4
 
 ### Stage 5: Loop C, Debug panel + full run
-- [ ] Debug panel: set MYT date/time, reset progress
-- [ ] TESTING.md checks T2–T5 run and logged (covers every edge case in §8)
-- [ ] Fix anything found (iterate)
-- [ ] 👤 Howard runs the full check himself
-- [ ] AI_LOG.md updated → Commit 5 (+ fix commit if needed)
+- [x] Debug panel: set MYT date/time, reset progress
+- [x] TESTING.md checks T2–T5 run and logged (covers every edge case in §8)
+- [x] Fix anything found (iterate)
+- [x] 👤 Howard runs the full check himself
+- [x] AI_LOG.md updated → Commit 5 (+ fix commit if needed)
 
 ### Stage 6: Docs
 - [ ] README.md: how to run, test and build

@@ -94,6 +94,19 @@
 ### P17 — 23:21 (Stage 4 → 5)
 > /plan ok tested the latest implement for the arrow key in stage 4, all good
 
+### P18 — 23:51 (Stage 5 QA)
+> /plan just curious if you can do the manual testing from day 1 to day 30 and record down the whole process export as mp4 i will check it
+
+### P19 — 00:05 (Stage 5 QA)
+> /plan here's what i found E14, E18, E33, E34, E42
+> all pass exclude e34 not sure if this the rules from the brief but i think if ady pass the day they cannot play back? and also for the debug mode in the streak days, ok so where when I was doing the testing, lets say i 5 days streak and in the next day i have one answer wrong , then next next day it still showing like 5 days streak like? is it required in the bried or ? ( but the point count is correct just the no of days streak showing)
+
+### P20 — 00:08 (Stage 5 QA)
+> /plan ahh yeah for the days streak is like this i think you can automate the test in playwright to validate also where lets say day 1 i have 3/3 correct then next day day 2 i got one wrong, when it end the days still showing 2 days steak then when go day 3 i answer and got 2/3 one answer wrong, it sowing 3 days streak and so on
+
+### P21 — 00:11 (Stage 5 → 6)
+> /plan oh wait wait i think i get it wrong for concept , nothing was wrong for the Streak when you get an answer wrong (R8) my appologies , i think for E34 — Jumping backwards to an earlier day in ?debug=1 just documents in assumptions for debug=1 nothing to do , and yeah i think stage 5 teseting is clear right now
+
 ## What the AI got wrong
 1. `[DRAFT]` **Over-built the first plan.** Proposed ~22 commits and a heavy process for a 4-hour task.
    *Noticed:* Howard read the plan and saw it was too much. *Fix:* cut to ~7 commits and one simple loop (plan → build → test → validate → iterate → deploy).
@@ -113,6 +126,7 @@
 - Manually checked Stage 2 app in browser (`npm run dev`).
 - Ran and verified full Stage 3 test suite (`npm run test`, 38 tests) locally.
 - Manually tested Stage 4 screens (`T4.1–T4.6`), including Windows Narrator (`T4.3`), mid-quiz refresh (`T4.4`), timeout (`T4.5`), and caught the keyboard arrow-key UX gap (`T4.2`/`T4.6`).
+- Manually tested Stage 5 edge cases (`E14`, `E18`, `E33`, `E34`, `E42`) and reviewed the Day 1 → Day 30 Playwright QA recording.
 
 ## Rules file
 - `GEMINI.md` (committed in the repo)
@@ -125,4 +139,5 @@
 | 2 Skeleton | 22:37 | 22:44 | 7 |
 | 3 Logic | 22:44 | 22:50 | 6 |
 | 4 Screens | 22:50 | 23:22 | 32 |
-| 5 Debug + QA | 23:22 | | |
+| 5 Debug + QA | 23:22 | 00:12 | 50 |
+| 6 Docs | 00:12 | | |

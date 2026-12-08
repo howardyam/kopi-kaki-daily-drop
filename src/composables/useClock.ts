@@ -1,6 +1,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 
 const TICK_MS = 200
+const DEBUG_OFFSET_KEY = 'kopi_kaki_debug_offset_ms'
 
 function detectDebugParam(): boolean {
   if (typeof window === 'undefined') return false
@@ -11,15 +12,42 @@ function detectDebugParam(): boolean {
   }
 }
 
+function loadSavedOffset(debugEnabled: boolean): number | null {
+  if (!debugEnabled || typeof window === 'undefined') return null
+  try {
+    const raw = window.sessionStorage.getItem(DEBUG_OFFSET_KEY)
+    if (raw === null) return null
+    const parsed = Number(raw)
+    return Number.isFinite(parsed) ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+function saveOffset(offset: number | null) {
+  if (typeof window === 'undefined') return
+  try {
+    if (offset === null) {
+      window.sessionStorage.removeItem(DEBUG_OFFSET_KEY)
+    } else {
+      window.sessionStorage.setItem(DEBUG_OFFSET_KEY, String(offset))
+    }
+  } catch {
+    // Ignore private browsing / storage errors
+  }
+}
+
 /**
  * Reactive clock with optional ?debug=1 offset (R1, R13, E7, E13, E36, E43).
- * Offset only applies when URL has ?debug=1, and time keeps ticking naturally from the simulated point.
+ * Offset ONLY applies when URL has ?debug=1, persists across refresh in sessionStorage
+ * so reload tests work under simulated time, and ticks forward naturally.
  */
 export function useClock() {
   const isDebugMode = ref(detectDebugParam())
-  const offsetMs = ref(0)
-  const isSimulated = ref(false)
-  const nowMs = ref(Date.now())
+  const initialSaved = loadSavedOffset(isDebugMode.value)
+  const offsetMs = ref(initialSaved ?? 0)
+  const isSimulated = ref(initialSaved !== null)
+  const nowMs = ref(Date.now() + (isDebugMode.value ? offsetMs.value : 0))
 
   function sync() {
     const activeOffset = isDebugMode.value ? offsetMs.value : 0
@@ -30,12 +58,14 @@ export function useClock() {
     if (!isDebugMode.value) return
     offsetMs.value = targetEpochMs - Date.now()
     isSimulated.value = true
+    saveOffset(offsetMs.value)
     sync()
   }
 
   function useRealTime() {
     offsetMs.value = 0
     isSimulated.value = false
+    saveOffset(null)
     sync()
   }
 

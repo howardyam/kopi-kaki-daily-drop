@@ -20,6 +20,7 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 
-# Logs
+# Logs & local QA recordings
 npm-debug.log*
 *.log
+qa-recordings/

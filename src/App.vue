@@ -10,10 +10,12 @@ import QuizScreen from './components/screens/QuizScreen.vue'
 import ResultsScreen from './components/screens/ResultsScreen.vue'
 import PlayedTodayScreen from './components/screens/PlayedTodayScreen.vue'
 import EndedScreen from './components/screens/EndedScreen.vue'
+import DebugPanel from './components/DebugPanel.vue'
 
 const clock = useClock()
 const game = useGame(clock.nowMs)
 const mainRef = ref<HTMLElement | null>(null)
+const debugCollapsed = ref(false)
 
 // R6 / E37: Move keyboard & screen-reader focus to the new screen's heading on transition
 watch(
@@ -28,7 +30,13 @@ watch(
 </script>
 
 <template>
-  <div class="app-shell">
+  <div
+    class="app-shell"
+    :class="{
+      'app-shell--debug-open': clock.isDebugMode.value && !debugCollapsed,
+      'app-shell--debug-min': clock.isDebugMode.value && debugCollapsed,
+    }"
+  >
     <div v-if="!game.storageAvailable" class="storage-banner" role="status">
       {{ COPY.storageNotice }}
     </div>
@@ -97,6 +105,16 @@ watch(
         />
       </Transition>
     </main>
+
+    <DebugPanel
+      v-if="clock.isDebugMode.value"
+      v-model:collapsed="debugCollapsed"
+      :now-ms="clock.nowMs.value"
+      :is-simulated="clock.isSimulated.value"
+      @apply-time="clock.setSimulatedTime"
+      @use-real-time="clock.useRealTime"
+      @reset-all="game.resetAllProgress"
+    />
   </div>
 </template>
 
@@ -109,6 +127,14 @@ watch(
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.app-shell--debug-open {
+  padding-bottom: 230px;
+}
+
+.app-shell--debug-min {
+  padding-bottom: 76px;
 }
 
 .storage-banner {
