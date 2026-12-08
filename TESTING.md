@@ -47,7 +47,8 @@ Checks for later stages are drafts. We finalise them in that stage's plan step.
 | T5.4 | Set 9 Dec | Set 1 questions | E8 |
 | T5.5 | Play 30 Dec; then set 31 Dec 00:00 | No "next Drop" message; then Ended + final points | E5, E6 |
 | T5.6 | Reset progress | Clean start | E35 |
-| T5.7 | The TBD cases decided in Stage 1 | As decided | E14, E16, E18, E33, E34 |
+| T5.7 | Mid-quiz leave & return same day (<20s and >=20s), two tabs open, jump back in time, private browsing | Timer resumes or times out only current Q; no double-save across tabs; past days work cleanly; no crash in private mode | E14, E18, E33, E34, E42 |
+| T5.8 | Mobile browser check (iPhone Safari / Android Chrome or DevTools) | Bottom buttons clear of bar, debug input doesn't zoom page, no stuck hover after tap | E43 |
 
 ## Stage 7: Live
 | ID | Steps | Expected | E# |

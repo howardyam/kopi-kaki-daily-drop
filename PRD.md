@@ -34,14 +34,16 @@ A mobile-first web page where customers answer 3 coffee questions a day during D
 3. **Tiers:** Kopi Kaki 50 → Silver 200 → Gold 400 → Kopi Legend 600. Always sort them in code.
 4. **End date:** 30 Dec 2026 is correct (1–30 Dec).
 
-## 5. Screens
-1. **Not started yet**: start date and time
-2. **Ready to play**: today's Drop, current streak, points
-3. **Question**: question, options, timer, then feedback and a "Next" button
-4. **Results**: everything in R11
-5. **Already played today**: summary + next Drop time
-6. **Campaign ended**: final points, tier, rewards
-7. **Debug panel** (only with `?debug=1`)
+## 5. Screens & animations
+1. **Not started yet**: start date/time + inline list of all 4 reward tiers (no separate rewards screen)
+2. **Ready to play**: today's Drop (Day N/30), current streak, total points, Start button, next reward progress bar
+3. **Question**: question, native option buttons (2 or 3), 20s timer bar, then feedback (icon + text, not colour alone) and explicit "Next" button
+4. **Results**: everything in R11 + next Drop time (or final-day message on 30 Dec)
+5. **Already played today**: same summary card as Results + next Drop time
+6. **Campaign ended**: final points, final tier, all unlocked rewards
+7. **Debug panel** (only with `?debug=1`): collapsible bottom bar, clearly labelled Malaysia Time (UTC+8)
+
+**Animations:** quick screen fade (150ms), smooth timer bar width + amber (<10s) / red (<5s), instant answer feedback (no bounce/confetti), smooth tier progress fill (300ms). All disabled under `prefers-reduced-motion: reduce`.
 
 ## 6. Out of scope
 Backend, login, leaderboard, sharing, translations, writing Set 4 questions.
@@ -61,14 +63,14 @@ Backend, login, leaderboard, sharing, translations, writing Set 4 questions.
 - [x] Commit 1
 
 ### Stage 1: Interface flow (no code)
-- [ ] Wireframe for each screen in §5 (simple text/boxes)
-- [ ] User flow: open page → play → results → come back tomorrow
-- [ ] Animations agreed (small, and switched off for reduced-motion users)
-- [ ] The 6 parked design decisions settled
-- [ ] Every "TBD" in the edge case table (§8) decided
-- [ ] Google Stitch prompts written, one per screen. Design rule: no eyebrow labels, no purple gradients, nothing that looks AI-generated
-- [ ] 👤 Howard approves flow + edge cases + designs
-- [ ] AI_LOG.md updated
+- [x] Wireframe for each screen in §5 (simple text/boxes)
+- [x] User flow: open page → play → results → come back tomorrow
+- [x] Animations agreed (small, and switched off for reduced-motion users)
+- [x] The 6 parked design decisions settled
+- [x] Every "TBD" in the edge case table (§8) decided
+- [x] Google Stitch prompts written in `STITCH_PROMPTS.md`, one per screen. Design rule: no eyebrow labels, no purple gradients, nothing that looks AI-generated
+- [x] 👤 Howard approves designs from Stitch (`stitch_kopi_kaki_daily_drop/`, flow + edge cases already approved)
+- [x] AI_LOG.md updated
 
 ### Stage 2: Skeleton
 - [ ] Vue + TS + Vitest scaffold, demo code removed
@@ -147,11 +149,12 @@ How tested: **U** = unit test, **M** = manual check. Human check steps and resul
 | E11 | Timer runs out | Counts as wrong, show the right answer, "Next" button | U+M |
 | E12 | Refresh during a question | Timer keeps going, does not restart | M |
 | E13 | Phone sleeps / app in background | Time still counts | M |
-| E14 | Leaves mid-quiz, comes back next day | TBD | U |
-| E15 | Double tap on an answer | Counts once | M |
-| E16 | Taps an answer at the same moment the timer ends | TBD | U |
+| E14 | Leaves mid-quiz, comes back next day | Auto-finish unfinished quiz (0 for unanswered), save to original day (counts for streak), today opens fresh | U |
+| E15 | Double tap on an answer | Buttons lock right away; counts once | M |
+| E16 | Taps an answer at the same moment the timer ends | First lock wins: `remainingMs > 0` accepts answer, `<= 0` times out | U |
 | E17 | Question with 2 options (Set 3 Q1) | Shows fine; keyboard works | M |
-| E18 | Two tabs open at once | TBD | M |
+| E18 | Two tabs open at once | Sync via `storage` event; check storage before saving so today is never double-counted | M |
+| E42 | Leaves mid-quiz, comes back same day | <20s: resumes same question & time left; >=20s: only that question times out and waits for "Next" (next question timer does not start until Next); on feedback screen: stays on feedback | U+M |
 
 ### Points and streak
 | # | Case | Expected | How |
@@ -175,19 +178,19 @@ How tested: **U** = unit test, **M** = manual check. Human check steps and resul
 | # | Case | Expected | How |
 |---|---|---|---|
 | E29 | Tiers out of order in JSON | Sorted by points | U |
-| E30 | Bad `correctIndex` (out of range) | TBD | U |
+| E30 | Bad `correctIndex` (out of range) or `< 2` options | Treat that set as invalid and fall back to Set 1; unit test fails if shipped `campaign.json` has issues | U |
 | E31 | Shipped `campaign.json` | Passes the config check with no problems | U |
 
 ### Saved progress
 | # | Case | Expected | How |
 |---|---|---|---|
 | E32 | Saved data is broken | Start fresh, no crash | U |
-| E33 | Storage blocked (private browsing) | TBD | M |
+| E33 | Storage blocked (private browsing) | Fall back to in-memory storage (no crash) + show small notice that progress won't save after closing tab | M |
 
 ### Debug panel
 | # | Case | Expected | How |
 |---|---|---|---|
-| E34 | Jump back in time | TBD | M |
+| E34 | Jump back in time | Plays stored by date; played day shows "Already played", unplayed earlier day is playable with streak up to that date | U+M |
 | E35 | Reset progress | Back to a clean start | M |
 | E36 | Open without `?debug=1` | Real time is used; no panel | M |
 
@@ -199,3 +202,4 @@ How tested: **U** = unit test, **M** = manual check. Human check steps and resul
 | E39 | Small screen (320px), long option text | Text wraps, nothing cut off | M |
 | E40 | Reduced-motion setting on | No animations | M |
 | E41 | Word "gamification" | Not found anywhere in the app | U |
+| E43 | iPhone Safari & Android Chrome quirks | Strict ISO/UTC dates (no Safari `Invalid Date`), `100dvh` + `safe-area-inset-bottom`, inputs `>= 16px` (no iOS zoom), `@media (hover: hover)` + `touch-action: manipulation`, re-sync timer on `visibilitychange` / `pageshow` | M |

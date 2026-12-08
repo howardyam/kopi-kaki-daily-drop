@@ -1,26 +1,70 @@
 # AI_LOG.md
 
-> Working log. Updated at the end of every stage. Trimmed to 1 page in Stage 6.
+> Working log. Records every prompt word for word as we go. In Stage 6 (Docs), we review this and trim it to the final 1-page `AI_LOG.md` (top 3–5 prompts + mistakes + manual checks).
 
 ## Tools
-- Antigravity CLI (Claude Opus model): planning, PRD/rules drafting, code, tests.
+- Antigravity CLI: planning, PRD/rules drafting, code, tests.
+- Google Stitch: mobile UI screens & design system (`stitch_kopi_kaki_daily_drop/`).
 
-## Key prompts (word for word)
-1. **Planning kickoff** (Stage 0) `[DRAFT]`
-   > Read @[Handover.md] completely before doing anything. Do NOT scaffold the repo or write application code yet. Let's start in planning mode so I can keep this within the 4-hour budget and maintain a clean commit history and AI_LOG.md: 1. Recommend whether we should build in Vue 3 + TypeScript (preferred by the brief) or React + TypeScript, factoring in speed, testability (Vitest), and the 20-minute live-change interview round. 2. Propose a lean folder architecture separating pure business logic (Malaysia timezone utilities, config validator/sanitizer, scoring/streak/tier engine, state persistence) from UI components. 3. Propose a 4-hour milestone and git commit plan (including when we pause to record verbatim prompts and caught issues for AI_LOG.md). 4. Once I approve the plan, our very first file will be GEMINI.md (to serve as both our live coding rules and the Part B #5 repo artifact).
+## All prompts (raw log, word for word)
 
-   *Why it mattered:* forced a read of all context and a plan before any code.
+### P1 — 21:36 (Stage 0)
+> /plan Read @[Handover.md]  completely before doing anything. Do NOT scaffold the repo or write application code yet.
+>
+> Let's start in planning mode so I can keep this within the 4-hour budget and maintain a clean commit history and AI_LOG.md:
+> 1. Recommend whether we should build in Vue 3 + TypeScript (preferred by the brief) or React + TypeScript, factoring in speed, testability (Vitest), and the 20-minute live-change interview round.
+> 2. Propose a lean folder architecture separating pure business logic (Malaysia timezone utilities, config validator/sanitizer, scoring/streak/tier engine, state persistence) from UI components.
+> 3. Propose a 4-hour milestone and git commit plan (including when we pause to record verbatim prompts and caught issues for AI_LOG.md).
+> 4. Once I approve the plan, our very first file will be GEMINI.md (to serve as both our live coding rules and the Part B #5 repo artifact).
+>
+> Keep your plan concise and concrete so we can lock decisions quickly.
 
-2. **Checklist + edge cases in the PRD** (Stage 0) `[DRAFT]`
-   > ok its clear right now lets move on , so for the prd.md other than the necessary stuff mentioned from the handover i need you to think ahead of one thing, checklist and edge cases , when I said checklist what I mean is checlist from stage 0 setup till the last stage , this need to be done so that i can double check and loop me inside so that things are on the right track, 2nd, for the edge cases this is more on the edge cases later when we planning and discuss on the interface flow ( wireframe , animation , user behavior) before we even start doing the coding , this is to make sure that during the development every edge case can be tested and fixed ahead, and also I give you some rules here , make sure that dont overcomplicated everything like in the word you choose or even the solution , we keep it simple and direct
+### P2 — 21:46 (Stage 0)
+> /plan ok lets not overengineer it, especially on the commits i think might be too much for 22 commits ,def can scope it down and for the ai logs i think can do it like save and update an md file saving under this project /KopiKakiDailyDrop do not save under gemini/brain..... as might lost in context . and we can have some rules but i would like to clear things out before we even start doing the prd.md very basic stuff first. the rule is simple ,plan - built - test - validate checklist - iterate - deploy simple no need too complex workflow right now as there's gonna be too much files and context here and there. Also i think stack wise we can follow the guide, repo will do private as the guide file mentioned its confidential, i will do the deploy just make sure update to github and its able to deploy smoothly on vercel (make sure that the build will go smoothly and necessary files for deploy need to be plan and setup nicely). we will discuss furthur on this six design decisions later. no need to write anything first just pure brainstorm and come out with a very simple flow (visualize it with hierachy) how the whole plan gonna go
 
-   *Why it mattered:* gave a stage-by-stage checklist with sign-off points, and made sure edge cases are listed before coding.
+### P3 — 21:52 (Stage 0)
+> /plan okk its clear right now lets move on , so for the prd.md other than the necessary stuff mentioned from the handover i need you to think ahead of one thing, checklist and edge cases , when I said checklist what I mean is checlist from stage 0 setup till the last stage , this need to be done so that i can double check and loop me inside so that things are on the right track, 2nd, for the edge cases this is more on the edge cases later when we planning and discuss on the interface flow ( wireframe , animation , user behavior) before we even start doing the coding , this is to make sure that during the development every edge case can be tested and fixed ahead, and also I give you some rules here , make sure that dont overcomplicated everything like in the word you choose or even the solution , we keep it simple and direct
+
+### P4 — 21:54 (Stage 0)
+> /plan ok once again do not save the file in like " ~/.gemini/antigravity-cli/brain/75b5d7ed-3140-4a2a-9d79-1306f545a14a/" you need save it in C:\Users\howardyam1031\Downloads\KopiKakiDailyDrop write it in your gemini.md
+
+### P5 — 22:02 (Stage 0)
+> /plan seems ok for the prd , and for the 2nd stage i think we will involve like google stich since the working hour is set to 4 hour (no extra time for design) and probably will need you to give detail prompt to generat the interface but rules are simple , no elements like eyebrowns , purple gradient etc that makes the interface looks like ai generate. we will discuss this more after we finish stage 1 . ok for the building phase right i think possible if you have an testing md file where each phase of implementatino of the code will need to done all the human testing also as new features added the testing will be stack for example what previous phase testing done need to redo to make sure that the lastest implementation wont add new bug to the latest testing . also i forget what will we name the github repo
+
+### P6 — 22:08 (Stage 0)
+> /plan 1 can, 2.sure , 3yes , and here's the github link https://github.com/howardyam/kopi-kaki-daily-drop.git
+
+### P7 — 22:12 (Stage 0 → 1)
+> /plan ok make sure that ai log md will record all the prompt i type in so later in  3. DOCS stage we can analyze it .after this then we go to stage 1
+
+### P8 — 22:12 (Stage 1)
+> /plan continue
+
+### P9 — 22:25 (Stage 1)
+> /plan ahh I forget edge case need to think of if user use iphon or android phone ( if this planning involve code where might caused any cross browser incompatible problem) also  Screen 1: Not started yet
+>     +-----------------------------------+
+>     |  Kopi Kaki Daily Drop             |
+>     |                                   |
+>     |  Daily Drop starts soon           |
+>     |  Opens 1 Dec 2026, 12:00 AM MYT   |
+>     |                                   |
+>     |  Answer 3 coffee questions a day, |
+>     |  build a streak, unlock rewards   |
+>     |  at the counter.                  |
+>     |                                   |
+>     |  [ Rewards preview: 4 tiers ]     | also for first screen did you have a screen for rewards preview how does it looks like and also for edge case possible where user in middle doing test but accidentally left the screen and comeback how would it handle? also you forget to push the stage 0 to github ( update gemini.md so wont happen again)
+
+### P10 — 22:28 (Stage 1)
+> /plan yes looks good proceed and give the google stich prompts in differnt md file
+
+### P11 — 22:36 (Stage 1 → 2)
+> /plan ok approve the design file its in @[stitch_kopi_kaki_daily_drop] can commit push stage 1 update the file needed then lets move on to stage 2
 
 ## What the AI got wrong
-1. `[DRAFT]` **Over-built the first plan.** It proposed about 22 commits and a heavy process for a 4-hour task.
-   *Noticed:* Howard read the plan and saw it was too much. *Fix:* cut it to about 7 commits and one simple loop (plan → build → test → validate → iterate → deploy).
-2. `[DRAFT]` **Saved plan/PRD drafts in the AI tool's own folder** (`~/.gemini/.../brain/`) instead of the project, so they were easy to lose.
-   *Noticed:* Howard saw the file paths. *Fix:* added a rule at the top of `GEMINI.md`: every file is saved in the project folder.
+1. `[DRAFT]` **Over-built the first plan.** Proposed ~22 commits and a heavy process for a 4-hour task.
+   *Noticed:* Howard read the plan and saw it was too much. *Fix:* cut to ~7 commits and one simple loop (plan → build → test → validate → iterate → deploy).
+2. `[DRAFT]` **Saved plan/PRD drafts in `~/.gemini/.../brain/`** instead of the project folder, even after Howard asked not to.
+   *Noticed:* Howard spotted the file path twice. *Fix:* put "save every file in the project folder" as Rule #1 in `GEMINI.md`.
 
 ## Checked or written by hand
 - (to fill in, e.g. expected numbers for the points/streak/tier tests)
@@ -32,3 +76,5 @@
 | Stage | Start | End | Mins |
 |---|---|---|---|
 | 0 Setup (planning) | 21:36 | 22:10 | 34 |
+| 1 Interface flow | 22:12 | 22:37 | 25 |
+| 2 Skeleton | 22:37 | | |

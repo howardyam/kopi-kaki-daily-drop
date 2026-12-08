@@ -40,12 +40,12 @@ Read this file and `PRD.md` before doing anything.
 - Repo (private): `https://github.com/howardyam/kopi-kaki-daily-drop`
 - Small, meaningful commits, for example `feat(scoring): R7/R9 daily points`. Never squash.
 - Never commit the brief PDF or `Handover.md` (confidential).
-- Don't push or deploy unless Howard asks. Howard deploys on Vercel.
+- After each stage commit, push to `origin main` right away. Howard handles Vercel deploy.
 - Before any push, these must pass: `npm ci`, `npm run type-check`, `npm run test`, `npm run build`. Also check that file name case matches imports (Vercel runs on Linux).
 
 ## 7. AI log
-- Update `AI_LOG.md` at the end of every stage:
-  - prompts that mattered, **copied word for word**
+- Record **every prompt** Howard types, word for word, in the `All prompts (raw log)` section of `AI_LOG.md` as we go, so we can review and pick the top 3–5 in the Docs stage.
+- Update the rest of `AI_LOG.md` at the end of every stage:
   - things the AI got wrong: what, how it was noticed, the fix
   - things Howard wrote or checked by hand
   - time log (start and stop of each stage)
