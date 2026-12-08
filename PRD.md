@@ -89,11 +89,11 @@ Backend, login, leaderboard, sharing, translations, writing Set 4 questions.
 
 ### Stage 4: Loop B, Screens
 - [x] Plan: matches the Stage 1 wireframes
-- [ ] Build all screens + timer
-- [ ] Tests still pass; build passes
-- [ ] TESTING.md checks T2–T4 run and logged (phone size, keyboard, screen reader)
-- [ ] 👤 Howard tries it on his phone
-- [ ] AI_LOG.md updated → Commit 4
+- [x] Build all screens + timer
+- [x] Tests still pass; build passes
+- [x] TESTING.md checks T2–T4 run and logged (phone size, keyboard, screen reader)
+- [x] 👤 Howard tries it on his phone
+- [x] AI_LOG.md updated → Commit 4
 
 ### Stage 5: Loop C, Debug panel + full run
 - [ ] Debug panel: set MYT date/time, reset progress

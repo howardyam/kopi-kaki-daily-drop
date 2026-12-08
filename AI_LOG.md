@@ -85,6 +85,15 @@
 >    Start at  22:49:35
 >    Duration  3.46s (transform 1.17s, setup 0ms, collect 3.48s, tests 124ms, environment 5ms, prepare 3.80s) so commit push make sure update necessary file then proceed with next stage
 
+### P15 — 22:55 (Stage 4)
+> /plan ok i think we forgot one thing testing md like what i need to click to all those
+
+### P16 — 23:19 (Stage 4 iterate)
+> /plan I have done the testing and record the pass status in testing.md i think few thing before commit ,where the tab + enter is ok just tab if i keep pressing tab it wont like stay within the option but it will move the focus to other stuff , possible to have like a up down left right keyboard key in with enter much more better ux and also i think for next stage need to include like detail from day 1 to day 30 testing steps update in testing.md i will do another round of testing then if everything's ok only then i will ask you to comit and push
+
+### P17 — 23:21 (Stage 4 → 5)
+> /plan ok tested the latest implement for the arrow key in stage 4, all good
+
 ## What the AI got wrong
 1. `[DRAFT]` **Over-built the first plan.** Proposed ~22 commits and a heavy process for a 4-hour task.
    *Noticed:* Howard read the plan and saw it was too much. *Fix:* cut to ~7 commits and one simple loop (plan → build → test → validate → iterate → deploy).
@@ -94,11 +103,16 @@
    *Noticed:* Howard flagged it before Stage 1 finished. *Fix:* updated `GEMINI.md` §6 to push right after every stage commit.
 4. `[DRAFT]` **Used `node:fs` in `copy.test.ts` without `@types/node`**, which passed Vitest but broke `vue-tsc` / `npm run build`.
    *Noticed:* caught by running `npm run type-check` before handoff. *Fix:* switched `copy.test.ts` to Vite's built-in `import.meta.glob(..., { query: '?raw' })` with zero extra packages.
+5. `[DRAFT]` **Forgot to fill in exact click-by-click steps in `TESTING.md`** before handing Stage 4 over for human testing.
+   *Noticed:* Howard asked where the click steps were. *Fix:* wrote exact step-by-step clicks for Stage 4 (`T4.1–T4.6`) and Stage 5 (`T5.1–T5.8`) in `TESTING.md`.
+6. `[DRAFT]` **Quiz keyboard navigation relied only on `Tab`**, so pressing `Tab` past the last option jumped out of the app into browser chrome.
+   *Noticed:* Howard tested `T4.2` / `T4.6` keyboard-only by hand. *Fix:* added `ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight` (plus `Home` / `End`) roving focus inside the answer options in `QuizScreen.vue`, while keeping `Tab` + `Enter` working too.
 
 ## Checked or written by hand
 - Reviewed and verified expected numbers for points, streaks, tiers, MYT midnight boundaries, and Set 4 fallback before Stage 3 logic implementation.
 - Manually checked Stage 2 app in browser (`npm run dev`).
 - Ran and verified full Stage 3 test suite (`npm run test`, 38 tests) locally.
+- Manually tested Stage 4 screens (`T4.1–T4.6`), including Windows Narrator (`T4.3`), mid-quiz refresh (`T4.4`), timeout (`T4.5`), and caught the keyboard arrow-key UX gap (`T4.2`/`T4.6`).
 
 ## Rules file
 - `GEMINI.md` (committed in the repo)
@@ -110,4 +124,5 @@
 | 1 Interface flow | 22:12 | 22:37 | 25 |
 | 2 Skeleton | 22:37 | 22:44 | 7 |
 | 3 Logic | 22:44 | 22:50 | 6 |
-| 4 Screens | 22:50 | | |
+| 4 Screens | 22:50 | 23:22 | 32 |
+| 5 Debug + QA | 23:22 | | |
