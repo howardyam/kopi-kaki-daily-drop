@@ -64,6 +64,7 @@ watch(
           :question-count="game.activeQuestionSet.value?.questions.length ?? 3"
           :seconds-per-question="game.config.secondsPerQuestion"
           :tier-summary="game.tierSummary.value"
+          :is-weekend="game.isWeekendToday.value"
           @start="game.startQuiz"
         />
 

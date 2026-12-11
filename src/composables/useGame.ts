@@ -8,7 +8,7 @@ import {
   getTotalCampaignDays,
   resolveQuestionSet,
 } from '../domain/campaign'
-import { toMytDateKey } from '../domain/time'
+import { isMytWeekend, toMytDateKey } from '../domain/time'
 import { scoreDay } from '../domain/scoring'
 import { getDisplayStreak, getStreakForPlay } from '../domain/streak'
 import { getTierSummary, getTotalPoints, mergeUnlockedTiers } from '../domain/tiers'
@@ -40,6 +40,7 @@ export function useGame(nowMs: Ref<number>) {
   const justFinishedDateKey = ref<string | null>(null)
 
   const todayKey = computed(() => toMytDateKey(nowMs.value))
+  const isWeekendToday = computed(() => isMytWeekend(todayKey.value))
   const phase = computed(() => getCampaignPhase(nowMs.value, config))
   const totalDays = getTotalCampaignDays(config)
   const dayNumber = computed(() => getCampaignDay(todayKey.value, config))
@@ -109,7 +110,7 @@ export function useGame(nowMs: Ref<number>) {
   ) {
     const correctCount = answers.filter((a) => a.isCorrect).length
     const streak = getStreakForPlay(dateKey, progress.value.plays)
-    const breakdown = scoreDay(correctCount, answers.length, streak)
+    const breakdown = scoreDay(correctCount, answers.length, streak, isMytWeekend(dateKey))
 
     const play: PlayRecord = {
       dateKey,
@@ -120,7 +121,10 @@ export function useGame(nowMs: Ref<number>) {
       answerPoints: breakdown.answerPoints,
       bonusPoints: breakdown.bonusPoints,
       streak: breakdown.streak,
+      streakMultiplier: breakdown.streakMultiplier,
+      weekendMultiplier: breakdown.weekendMultiplier,
       multiplier: breakdown.multiplier,
+      multiplierCapped: breakdown.multiplierCapped,
       points: breakdown.totalPoints,
       completedAt,
     }
@@ -275,6 +279,7 @@ export function useGame(nowMs: Ref<number>) {
     storageAvailable,
     screen,
     todayKey,
+    isWeekendToday,
     dayNumber,
     totalDays,
     todayPlay,

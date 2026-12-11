@@ -19,7 +19,10 @@ describe('scoring (R7, R9, E19–E21)', () => {
       bonusPoints: 0,
       basePoints: 0,
       streak: 1,
+      streakMultiplier: 1,
+      weekendMultiplier: 1,
       multiplier: 1,
+      multiplierCapped: false,
       totalPoints: 0,
     })
     expect(scoreDay(0, 3, 7).totalPoints).toBe(0)
@@ -62,5 +65,50 @@ describe('scoring (R7, R9, E19–E21)', () => {
       totalPoints: 15,
     })
     expect(scoreDay(2, 3, 7).totalPoints).toBe(40)
+  })
+
+  it('Weekend Double Points: doubles points at streak 1–2 without hitting cap', () => {
+    expect(scoreDay(3, 3, 1, true)).toMatchObject({
+      basePoints: 35,
+      streakMultiplier: 1,
+      weekendMultiplier: 2,
+      multiplier: 2,
+      multiplierCapped: false,
+      totalPoints: 70,
+    })
+    expect(scoreDay(2, 3, 2, true).totalPoints).toBe(40)
+    expect(scoreDay(1, 3, 2, true).totalPoints).toBe(20)
+    expect(scoreDay(0, 3, 2, true).totalPoints).toBe(0)
+  })
+
+  it('Weekend Double Points: multiplies with streak >= 3 (1.5 * 2 = x3) without cap flag', () => {
+    expect(scoreDay(3, 3, 3, true)).toMatchObject({
+      basePoints: 35,
+      streakMultiplier: 1.5,
+      weekendMultiplier: 2,
+      multiplier: 3,
+      multiplierCapped: false,
+      totalPoints: 105,
+    })
+    expect(scoreDay(2, 3, 6, true).totalPoints).toBe(60)
+    expect(scoreDay(1, 3, 3, true).totalPoints).toBe(30)
+  })
+
+  it('Weekend Double Points: caps combined multiplier at x3 when streak >= 7 (2 * 2 = 4 -> 3)', () => {
+    expect(scoreDay(3, 3, 7, true)).toMatchObject({
+      basePoints: 35,
+      streakMultiplier: 2,
+      weekendMultiplier: 2,
+      multiplier: 3,
+      multiplierCapped: true,
+      totalPoints: 105,
+    })
+    expect(scoreDay(2, 3, 10, true).totalPoints).toBe(60)
+    expect(scoreDay(1, 3, 10, true).totalPoints).toBe(30)
+    expect(scoreDay(0, 3, 7, true)).toMatchObject({
+      multiplier: 3,
+      multiplierCapped: true,
+      totalPoints: 0,
+    })
   })
 })

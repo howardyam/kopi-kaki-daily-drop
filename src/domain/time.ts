@@ -65,6 +65,13 @@ export function daysBetween(startKey: DateKey, endKey: DateKey): number {
   return Math.round((startOfMytDayMs(endKey) - startOfMytDayMs(startKey)) / MS_PER_DAY)
 }
 
+/** Change request: true on Saturday (6) or Sunday (0) in Malaysia Time (UTC+8). */
+export function isMytWeekend(dateKey: DateKey): boolean {
+  const { year, month, day } = parseDateKeyParts(dateKey)
+  const dow = new Date(Date.UTC(year, month - 1, day)).getUTCDay()
+  return dow === 0 || dow === 6
+}
+
 /** Format epoch ms as YYYY-MM-DDTHH:mm in Malaysia Time for <input type="datetime-local"> (R13). */
 export function formatMytDateTimeInput(epochMs: number): string {
   const shifted = new Date(epochMs + MYT_OFFSET_MS)

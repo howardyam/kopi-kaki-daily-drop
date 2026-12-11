@@ -15,6 +15,7 @@ export const COPY = {
   ready: {
     heading: "Today's Drop is open",
     meta: (count: number, seconds: number) => `${count} questions · ${seconds} seconds each`,
+    weekendBanner: 'Weekend double points today (×2)',
     cta: "Start today's Drop",
     streakLabel: 'Current streak',
     totalLabel: 'Total points',
@@ -38,6 +39,10 @@ export const COPY = {
     correctRow: (correct: number, total: number) => `Correct answers (${correct}/${total})`,
     bonusRow: (total: number) => `All ${total} correct bonus`,
     multiplierRow: (streak: number, mult: number) => `${streak}-day streak multiplier (×${mult})`,
+    streakMultiplierLabel: (streak: number) => `${streak}-day streak multiplier`,
+    weekendRow: 'Weekend double points',
+    totalMultiplierRow: (mult: number, capped: boolean) =>
+      capped ? `Total multiplier (capped at ×${mult})` : `Total multiplier (×${mult})`,
     nextDrop: 'Next Drop opens at 12:00 AM MYT',
     finalDay: 'That was the final Drop of the campaign. Thanks for playing!',
   },

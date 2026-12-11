@@ -42,7 +42,10 @@ export interface DayScore {
   bonusPoints: number
   basePoints: number
   streak: number
+  streakMultiplier: number
+  weekendMultiplier: number
   multiplier: number
+  multiplierCapped: boolean
   totalPoints: number
 }
 
@@ -55,7 +58,10 @@ export interface PlayRecord {
   answerPoints: number
   bonusPoints: number
   streak: number
+  streakMultiplier?: number
+  weekendMultiplier?: number
   multiplier: number
+  multiplierCapped?: boolean
   points: number
   completedAt: number
 }

@@ -10,6 +10,7 @@ defineProps<{
   questionCount: number
   secondsPerQuestion: number
   tierSummary: TierSummary
+  isWeekend?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -26,6 +27,9 @@ const emit = defineEmits<{
         <h1 class="heading" tabindex="-1">{{ COPY.ready.heading }}</h1>
         <p class="meta tabular">
           {{ COPY.ready.meta(questionCount, secondsPerQuestion) }}
+        </p>
+        <p v-if="isWeekend" class="weekend-banner">
+          {{ COPY.ready.weekendBanner }}
         </p>
       </div>
 
@@ -75,6 +79,18 @@ const emit = defineEmits<{
   font-size: 15px;
   line-height: 22px;
   color: var(--text-muted);
+}
+
+.weekend-banner {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  background: var(--amber-tint);
+  border: 1px solid var(--amber);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--amber);
 }
 
 .primary-btn {

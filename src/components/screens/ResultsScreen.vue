@@ -15,6 +15,10 @@ const props = defineProps<{
 }>()
 
 const basePoints = computed(() => props.play.answerPoints + props.play.bonusPoints)
+const streakMult = computed(() => props.play.streakMultiplier ?? props.play.multiplier)
+const weekendMult = computed(() => props.play.weekendMultiplier ?? 1)
+const isWeekendPlay = computed(() => weekendMult.value > 1)
+const isCapped = computed(() => Boolean(props.play.multiplierCapped))
 </script>
 
 <template>
@@ -41,7 +45,26 @@ const basePoints = computed(() => props.play.answerPoints + props.play.bonusPoin
           </dd>
         </div>
 
-        <div class="breakdown-row">
+        <template v-if="isWeekendPlay">
+          <div class="breakdown-row">
+            <dt>{{ COPY.results.streakMultiplierLabel(play.streak) }}</dt>
+            <dd class="tabular">×{{ streakMult }}</dd>
+          </div>
+
+          <div class="breakdown-row">
+            <dt>{{ COPY.results.weekendRow }}</dt>
+            <dd class="tabular val--amber">×{{ weekendMult }}</dd>
+          </div>
+
+          <div class="breakdown-row">
+            <dt>{{ COPY.results.totalMultiplierRow(play.multiplier, isCapped) }}</dt>
+            <dd class="tabular val--green">
+              {{ basePoints }} → {{ COPY.units.pts(play.points) }}
+            </dd>
+          </div>
+        </template>
+
+        <div v-else class="breakdown-row">
           <dt>{{ COPY.results.multiplierRow(play.streak, play.multiplier) }}</dt>
           <dd class="tabular">
             <template v-if="play.multiplier > 1">
@@ -165,6 +188,10 @@ const basePoints = computed(() => props.play.answerPoints + props.play.bonusPoin
 
 .val--green {
   color: var(--green) !important;
+}
+
+.val--amber {
+  color: var(--amber) !important;
 }
 
 .notice-footer {
